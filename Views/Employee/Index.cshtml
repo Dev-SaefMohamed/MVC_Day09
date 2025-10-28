@@ -1,0 +1,45 @@
+﻿@model List<Employee>
+
+<!-- inject -->
+<!-- Ask Clr + inject -->
+@inject IEmployeeRepository empRepository
+@{
+	ViewData["Title"] = "Index";
+}
+
+<h1>All Employees</h1>
+@if (TempData["NotificationAdded"] != null)
+{
+	<div class="alert alert-success">
+		@TempData["NotificationAdded"]
+	</div>
+}
+@* @if (TempData["NotificationEdit"] != null)
+{
+	<div class="alert alert-warning">
+		@TempData["NotificationEdit"]
+	</div>
+} *@
+
+<a asp-controller="Employee" asp-action="Add" class="btn btn-success mt-3 mb-3">New</a>
+
+<table class="table table-hover table-bordered">
+	<tr>
+		<th>Number</th>
+		<th>Name</th>
+		<th>Salary</th>
+		<th></th>
+		<th></th>
+	</tr>
+	@foreach (var item in empRepository.GetAll())
+	{
+		<tr>
+			<td>@item.Id</td>
+			<td>@item.Name</td>
+			<td>@item.Salary</td>
+			<td><a href="/Employee/Edit/@item.Id">Edit</a></td>
+			<td><a href="/Employee/Delete/@item.Id">Delete</a></td>
+		</tr>
+	}
+</table>
+
